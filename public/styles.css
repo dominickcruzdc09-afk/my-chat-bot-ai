@@ -7,19 +7,20 @@
    green and purple". */
 
 :root {
-  --bg:           #0a0a0a;   /* page background */
-  --surface:      #161616;   /* AI bubble + input box */
-  --border:       #2a2a2a;   /* subtle dividers */
-  --text:         #ededed;   /* main text */
-  --text-muted:   #8a8a8a;   /* subtitles, hints */
-  --accent:       #3b82f6;   /* user bubble + send button */
-  --accent-hover: #2563eb;
-  --user-bubble:  var(--accent);
-  --ai-bubble:    var(--surface);
+  --bg:           #050608;   /* page background */
+  --surface:      rgba(18, 24, 34, 0.92);   /* AI bubble + input box */
+  --surface-strong: #111520;
+  --border:       rgba(255, 255, 255, 0.08);   /* subtle dividers */
+  --text:         #f3f4f6;   /* main text */
+  --text-muted:   #8ea4bc;   /* subtitles, hints */
+  --accent:       #d52b1e;   /* user bubble + send button */
+  --accent-hover: #b31f17;
+  --user-bubble:  linear-gradient(135deg, #d52b1e, #ff6f54);
+  --ai-bubble:    rgba(20, 28, 42, 0.96);
 
-  --radius:       12px;
+  --radius:       16px;
   --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --max-width:    760px;
+  --max-width:    780px;
 }
 
 /* ============================================
@@ -35,8 +36,15 @@ html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
-  background: var(--bg);
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 24%),
+    linear-gradient(180deg, rgba(6, 10, 18, 0.95), rgba(4, 7, 12, 0.95)),
+    url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center 35%;
+  background-attachment: fixed;
+  background-blend-mode: overlay;
   color: var(--text);
   font-family: var(--font);
   font-size: 16px;
@@ -47,26 +55,107 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 100vh;
 }
 
 .app-header {
   width: 100%;
   max-width: var(--max-width);
-  padding: 32px 24px 16px;
-  text-align: center;
+  padding: 36px 24px 20px;
+  padding-right: 180px;
+  position: relative;
+  text-align: left;
+  color: var(--text);
+  text-shadow: 0 2px 18px rgba(0,0,0,0.35);
 }
 
 .app-title {
   margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
 .app-subtitle {
-  margin: 4px 0 0;
+  margin: 10px 0 0;
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.app-actions {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: inline-flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 260px;
+}
+
+.app-description {
+  margin: 18px auto 0;
+  max-width: 760px;
+  color: #d7dae2;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  opacity: 0.96;
+  max-width: 720px;
+}
+
+@media (max-width: 680px) {
+  .app-header {
+    text-align: center;
+  }
+
+  .app-actions {
+    position: static;
+    margin-top: 18px;
+    justify-content: center;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #d52b1e;
+  color: white;
+  box-shadow: 0 14px 30px rgba(213, 43, 30, 0.24);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.about-panel {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto 20px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: rgba(10, 14, 22, 0.74);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #d7dae2;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.25);
 }
 
 .chat {
@@ -77,6 +166,12 @@ body {
   flex-direction: column;
   padding: 0 24px 24px;
   min-height: 0;
+  background: rgba(8, 12, 20, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
 }
 
 .chat-messages {
@@ -132,8 +227,9 @@ body {
 .composer {
   display: flex;
   gap: 8px;
-  padding-top: 12px;
+  padding: 16px 20px 20px;
   border-top: 1px solid var(--border);
+  background: rgba(8, 12, 20, 0.75);
 }
 
 .composer-input {
